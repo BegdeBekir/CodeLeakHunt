@@ -4,6 +4,10 @@
 
 **Searches public GitHub code the way an attacker does — the company's domains next to "password", "api_key", "jdbc", ".env" — and reports the files where a real secret pattern appears, values masked.**
 
+![CodeLeakHunt — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Developers paste configuration into personal repositories, gists of the past get forked, and a single commit with a
 `.env` file is enough. CodeLeakHunt runs GitHub code searches for every domain (and internal host name) you give,
 combined with 30 credential keywords (`password`, `secret`, `api_key`, `jdbc`, `mongodb+srv`, `BEGIN RSA PRIVATE KEY`,
