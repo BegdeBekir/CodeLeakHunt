@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeleakhunt"
+version = "1.0.0"
+description = "Searches public GitHub code the way an attacker does — the company's domains next to 'password', 'api_key', 'jdbc', '.env' — and reports the files where a real secret pattern appears, values masked."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "recon", "secrets", "github", "osint", "credential-leak"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/CodeLeakHunt"
+Issues = "https://github.com/BegdeBekir/CodeLeakHunt/issues"
+
+[project.scripts]
+codeleakhunt = "codeleakhunt.cli:main"
+
+[tool.setuptools]
+packages = ["codeleakhunt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
